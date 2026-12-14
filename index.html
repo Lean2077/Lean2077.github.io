@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leandro Giménez portfolio</title>
+<meta name="claude:search" content="A one-page portfolio for an AI engineer who builds custom MCP servers, AI agents and automations for businesses. Visitors read the services, browse selected projects with their tech stack and engineering signals, switch between English and Spanish, and book a call. Dark, premium look with a diagram of an AI agent connected to company systems.">
+<meta name="description" content="Leandro Giménez builds custom MCP servers and AI agents that connect Claude, ChatGPT and local models to your CRM, database and inbox.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--s1:#12161f;--s2:#1a2030;--line:#262e40;--ink:#eef1f7;--mut:#a3adc2;--acc:#4f7bff;--acc2:#9db4ff;--ok:#3ccf91}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+html[lang=en] .es,html[lang=es] .en{display:none!important}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+a{color:var(--acc2)}
+img{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font:600 16px/1 Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.p{background:var(--acc);color:#fff}
+.btn.p:hover{background:#6b90ff}
+.btn.g{border-color:var(--line);color:var(--ink);background:transparent}
+.btn.g:hover{border-color:var(--acc2)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(11,13,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{font:600 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.links{display:flex;gap:22px}
+.links a{color:var(--mut);text-decoration:none;font-weight:500}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;min-width:44px;min-height:40px;text-align:center;font:600 14px Inter,sans-serif;color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--s2);color:var(--ink)}
+nav .btn{min-height:40px;padding:0 14px;font-size:15px}
+@media(max-width:760px){.links{display:none}}
+@media(max-width:420px){nav .btn{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% 20%,#14213f 0,transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.ph{width:64px;height:64px;border-radius:50%;flex:none;overflow:hidden;background:linear-gradient(135deg,#2a3d73,#4f7bff);display:grid;place-items:center;font:600 22px "Space Grotesk",sans-serif;color:#fff;border:2px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.who b{display:block;font-size:17px}
+.who span{color:var(--mut);font-size:15px}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mut);margin:20px 0 28px;max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.mail{margin-top:14px;font-size:15px;color:var(--mut)}
+.mail a{color:var(--ink)}
+.dia{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:clamp(12px,2vw,22px)}
+.dia svg{width:100%;height:auto;display:block}
+.dia svg text{font-family:Inter,sans-serif}
+.dia figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+
+/* figures */
+.figs{border-block:1px solid var(--line);background:var(--s1)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media(max-width:820px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fig b{display:block;font:600 clamp(30px,3.6vw,42px)/1 "Space Grotesk",sans-serif}
+.fig b em{font-style:normal;color:var(--acc2)}
+.fig span{display:block;color:var(--mut);font-size:15px;margin-top:8px}
+
+/* services */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:34px}
+.head p{max-width:52ch}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.svc{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--s2);display:grid;place-items:center;margin-bottom:18px}
+.card p{color:var(--mut);margin:10px 0 16px}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.card li{padding-left:22px;position:relative;font-size:15px}
+.card li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--acc)}
+.svc .card:first-child{border-color:#35488a;background:linear-gradient(180deg,#151d33,var(--s1))}
+
+/* work */
+#work{background:#090b0f}
+.proj{display:grid;gap:18px}
+.pj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+@media(max-width:860px){.pj{grid-template-columns:minmax(0,1fr)}}
+.pj .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc2);background:#18223d;border-radius:8px;padding:4px 10px;margin-bottom:12px}
+.pj h3{font-size:clamp(22px,2.4vw,28px)}
+.pj .sub{color:var(--mut);margin:10px 0 16px}
+.pj ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.pj li::marker{color:var(--acc)}
+.side{display:grid;gap:16px;align-content:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--ink);background:var(--bg)}
+.sig{display:grid;gap:8px}
+.sig div{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.sig div::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);transform:translateY(-1px)}
+.lbl{font-size:13px;color:var(--mut);font-weight:600}
+.src{font-size:14px;color:var(--mut)}
+.src a{color:var(--acc2)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.st{border-top:2px solid var(--acc);padding-top:18px}
+.st h3{font-size:19px}
+.st p{color:var(--mut);margin-top:8px;font-size:15px}
+
+/* final */
+.final{background:var(--acc);color:#fff}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.final .wrap{grid-template-columns:minmax(0,1fr)}}
+.final p{color:#e3eaff;margin-top:14px;font-size:18px}
+.final .btn.p{background:#fff;color:#1636a8}
+.final .btn.g{border-color:#a9bfff;color:#fff}
+.final .cta{justify-content:flex-start}
+.contact{display:grid;gap:6px;font-size:16px}
+.contact a{color:#fff}
+footer{padding:26px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Leandro Giménez</a>
+    <div class="links">
+      <a href="#services"><span class="en">Services</span><span class="es">Servicios</span></a>
+      <a href="#work"><span class="en">Work</span><span class="es">Proyectos</span></a>
+      <a href="#process"><span class="en">Process</span><span class="es">Cómo trabajo</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="l-en" type="button" aria-pressed="true">EN</button>
+      <button id="l-es" type="button" aria-pressed="false">ES</button>
+    </div>
+    <a class="btn p book" href="#contact"><span class="en">Book a call</span><span class="es">Agendar llamada</span></a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="who">
+        <div class="ph" id="ph">LG<img src="foto.jpg" alt="Leandro Giménez" id="photo" hidden></div>
+        <div><b>Leandro Giménez</b><span class="en">AI &amp; MCP engineer · Buenos Aires</span><span class="es">Ingeniero de IA y MCP · Buenos Aires</span></div>
+      </div>
+      <h1>
+        <span class="en">AI agents wired into your business through custom MCP servers.</span>
+        <span class="es">Agentes de IA conectados a tu negocio con servidores MCP a medida.</span>
+      </h1>
+      <p class="lede">
+        <span class="en">I connect Claude, ChatGPT and private local models to the systems you already run: your CRM, database, inbox and internal APIs. Every tool is typed and tested, and anything that writes or sends waits for a human yes.</span>
+        <span class="es">Conecto Claude, ChatGPT y modelos locales privados con los sistemas que ya usás: tu CRM, tu base de datos, tu correo y tus APIs internas. Cada herramienta está tipada y probada, y todo lo que escribe o envía espera la aprobación de una persona.</span>
+      </p>
+      <div class="cta">
+        <a class="btn p book" href="#contact"><span class="en">Book a 30-minute call</span><span class="es">Agendar llamada de 30 minutos</span></a>
+        <a class="btn g" href="#work"><span class="en">See the work</span><span class="es">Ver proyectos</span></a>
+      </div>
+      <p class="mail"><span class="en">Or write to</span><span class="es">O escribime a</span> <a href="mailto:leansere59@gmail.com">leansere59@gmail.com</a></p>
+    </div>
+
+    <figure class="dia" style="margin:0">
+      <svg viewBox="0 0 520 380" role="img" aria-label="An AI agent talks to a custom MCP server, which connects to a CRM, a database, email, a calendar and an internal API, with human approval on actions that write.">
+        <defs>
+          <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4291"/><stop offset="1" stop-color="#1a2758"/></linearGradient>
+          <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f2638"/><stop offset="1" stop-color="#161b28"/></linearGradient>
+        </defs>
+        <!-- links -->
+        <g stroke="#3a4a7a" stroke-width="2" fill="none">
+          <path d="M128 190 H186"/>
+          <path d="M334 190 C360 190 362 58 392 58"/>
+          <path d="M334 190 C364 190 366 124 392 124"/>
+          <path d="M334 190 H392"/>
+          <path d="M334 190 C364 190 366 256 392 256"/>
+          <path d="M334 190 C360 190 362 322 392 322"/>
+        </g>
+        <g fill="#4f7bff"><circle cx="186" cy="190" r="4"/><circle cx="392" cy="58" r="4"/><circle cx="392" cy="124" r="4"/><circle cx="392" cy="190" r="4"/><circle cx="392" cy="256" r="4"/><circle cx="392" cy="322" r="4"/></g>
+        <!-- agent -->
+        <ellipse cx="72" cy="262" rx="52" ry="7" fill="#06080c"/>
+        <rect x="16" y="130" width="112" height="120" rx="18" fill="url(#ga)" stroke="#2f3a55"/>
+        <circle cx="72" cy="172" r="20" fill="#4f7bff"/><circle cx="65" cy="169" r="3.5" fill="#fff"/><circle cx="79" cy="169" r="3.5" fill="#fff"/>
+        <path d="M63 180 Q72 186 81 180" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <text x="72" y="214" text-anchor="middle" font-size="14" font-weight="600" fill="#eef1f7"><tspan class="en">AI agent</tspan><tspan class="es">Agente IA</tspan></text>
+        <text x="72" y="233" text-anchor="middle" font-size="11.5" fill="#a3adc2">Claude · GPT · local</text>
+        <!-- server -->
+        <ellipse cx="260" cy="318" rx="76" ry="8" fill="#06080c"/>
+        <rect x="186" y="66" width="148" height="244" rx="18" fill="url(#gs)" stroke="#4f7bff" stroke-width="1.5"/>
+        <rect x="186" y="66" width="148" height="10" rx="5" fill="#9db4ff" opacity=".35"/>
+        <text x="260" y="102" text-anchor="middle" font-size="15" font-weight="600" fill="#fff"><tspan class="en">Your MCP server</tspan><tspan class="es">Tu servidor MCP</tspan></text>
+        <g font-size="11.5" fill="#dfe6ff">
+          <rect x="200" y="118" width="120" height="26" rx="8" fill="#0f1730"/><text x="212" y="135">search_leads()</text>
+          <rect x="200" y="152" width="120" height="26" rx="8" fill="#0f1730"/><text x="212" y="169">create_invoice()</text>
+          <rect x="200" y="186" width="120" height="26" rx="8" fill="#0f1730"/><text x="212" y="203">send_followup()</text>
+          <rect x="200" y="220" width="120" height="26" rx="8" fill="#0f1730"/><text x="212" y="237">get_report()</text>
+        </g>
+        <g>
+          <rect x="200" y="258" width="120" height="36" rx="10" fill="#123326" stroke="#3ccf91"/>
+          <path d="M213 276 l5 5 l9 -11" stroke="#3ccf91" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="234" y="281" font-size="11.5" font-weight="600" fill="#bff3da"><tspan class="en">Human approval</tspan><tspan class="es">Aprobación humana</tspan></text>
+        </g>
+        <!-- systems -->
+        <g font-size="13" font-weight="500" fill="#eef1f7">
+          <rect x="400" y="38" width="108" height="40" rx="10" fill="#161b28" stroke="#2f3a55"/><text x="454" y="63" text-anchor="middle">CRM</text>
+          <rect x="400" y="104" width="108" height="40" rx="10" fill="#161b28" stroke="#2f3a55"/><text x="454" y="129" text-anchor="middle"><tspan class="en">Database</tspan><tspan class="es">Base de datos</tspan></text>
+          <rect x="400" y="170" width="108" height="40" rx="10" fill="#161b28" stroke="#2f3a55"/><text x="454" y="195" text-anchor="middle">Gmail · Outlook</text>
+          <rect x="400" y="236" width="108" height="40" rx="10" fill="#161b28" stroke="#2f3a55"/><text x="454" y="261" text-anchor="middle"><tspan class="en">Calendar</tspan><tspan class="es">Calendario</tspan></text>
+          <rect x="400" y="302" width="108" height="40" rx="10" fill="#161b28" stroke="#2f3a55"/><text x="454" y="327" text-anchor="middle"><tspan class="en">Internal API</tspan><tspan class="es">API interna</tspan></text>
+        </g>
+      </svg>
+      <figcaption><span class="en">The tool names are an example. Yours come from your own systems.</span><span class="es">Los nombres de las herramientas son un ejemplo. Los tuyos salen de tus propios sistemas.</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band figs" aria-label="Engineering signals">
+  <div class="wrap">
+    <div class="fig"><b>25</b><span class="en">MCP tools in my own video studio, Studio OS</span><span class="es">herramientas MCP en mi propio estudio de video, Studio OS</span></div>
+    <div class="fig"><b>300<em>+</em></b><span class="en">automated tests across my projects, run in CI</span><span class="es">pruebas automáticas entre mis proyectos, corriendo en CI</span></div>
+    <div class="fig"><b>6</b><span class="en">AI and security systems built end to end</span><span class="es">sistemas de IA y seguridad construidos de punta a punta</span></div>
+    <div class="fig"><b>EN<em>·</em>ES</b><span class="en">Work hours overlap with Miami and Madrid</span><span class="es">Horario compartido con Miami y Madrid</span></div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2><span class="en">What I build for you</span><span class="es">Qué construyo para tu empresa</span></h2>
+      <p class="mut"><span class="en">Three ways to put AI to work on the data and tools you already have, without moving your business to a new platform.</span><span class="es">Tres formas de poner la IA a trabajar sobre los datos y herramientas que ya tenés, sin mudar tu negocio a otra plataforma.</span></p>
+    </div>
+    <div class="svc">
+      <article class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9db4ff" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="16" rx="2"/><path d="M10 8h4M10 12h4M10 16h4"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg></div>
+        <h3><span class="en">Custom MCP servers</span><span class="es">Servidores MCP a medida</span></h3>
+        <p><span class="en">A secure bridge so Claude, ChatGPT or your own agents can read and act on your systems.</span><span class="es">Un puente seguro para que Claude, ChatGPT o tus propios agentes lean y actúen sobre tus sistemas.</span></p>
+        <ul>
+          <li><span class="en">Typed tools over your APIs and database</span><span class="es">Herramientas tipadas sobre tus APIs y tu base</span></li>
+          <li><span class="en">Scoped access and audit log per tool</span><span class="es">Accesos acotados y registro por herramienta</span></li>
+          <li><span class="en">Approval queue before any write or send</span><span class="es">Cola de aprobación antes de escribir o enviar</span></li>
+          <li><span class="en">Tests, docs and a handover session</span><span class="es">Pruebas, documentación y entrega guiada</span></li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9db4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg></div>
+        <h3><span class="en">AI agents and automations</span><span class="es">Agentes de IA y automatizaciones</span></h3>
+        <p><span class="en">The repetitive work your team does every day, done by an agent that hands off the decisions.</span><span class="es">El trabajo repetitivo de todos los días, hecho por un agente que te deja las decisiones.</span></p>
+        <ul>
+          <li><span class="en">Lead capture, scoring and CRM sync</span><span class="es">Captura, puntaje de leads y sincronización con el CRM</span></li>
+          <li><span class="en">Inbox triage and drafted replies</span><span class="es">Orden del correo y respuestas en borrador</span></li>
+          <li><span class="en">Reports that write themselves</span><span class="es">Reportes que se arman solos</span></li>
+          <li><span class="en">n8n, Python or TypeScript, signed webhooks</span><span class="es">n8n, Python o TypeScript, webhooks firmados</span></li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9db4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3><span class="en">Private and secure AI</span><span class="es">IA privada y segura</span></h3>
+        <p><span class="en">When data cannot leave your servers, the model comes to the data instead.</span><span class="es">Cuando los datos no pueden salir de tus servidores, el modelo va hacia los datos.</span></p>
+        <ul>
+          <li><span class="en">Local models with Ollama or LM Studio</span><span class="es">Modelos locales con Ollama o LM Studio</span></li>
+          <li><span class="en">Security review of self-hosted AI stacks</span><span class="es">Revisión de seguridad de IA autoalojada</span></li>
+          <li><span class="en">Secrets kept out of code and prompts</span><span class="es">Claves fuera del código y de los prompts</span></li>
+          <li><span class="en">Read-only by default, writes only on approval</span><span class="es">Solo lectura por defecto, escritura con aprobación</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2><span class="en">Selected work</span><span class="es">Proyectos seleccionados</span></h2>
+      <p class="mut"><span class="en">Systems I designed and built myself. Most of the code is private; I walk through it live on the call.</span><span class="es">Sistemas que diseñé y construí yo. La mayoría del código es privado; lo muestro en vivo en la llamada.</span></p>
+    </div>
+    <div class="proj" id="proj"></div>
+  </div>
+</section>
+
+<section class="band" id="process" style="background:var(--s1);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <h2><span class="en">How we would work</span><span class="es">Cómo trabajaríamos</span></h2>
+      <p class="mut"><span class="en">Fixed scope, a working demo every week and no lock-in: the code and the server are yours.</span><span class="es">Alcance cerrado, una demo funcionando cada semana y sin ataduras: el código y el servidor son tuyos.</span></p>
+    </div>
+    <div class="steps">
+      <div class="st"><h3><span class="en">30-minute call</span><span class="es">Llamada de 30 minutos</span></h3><p><span class="en">We find the one process where an agent saves the most hours.</span><span class="es">Encontramos el proceso donde un agente te ahorra más horas.</span></p></div>
+      <div class="st"><h3><span class="en">Scope and fixed quote</span><span class="es">Alcance y presupuesto cerrado</span></h3><p><span class="en">A written plan: tools, access, risks, timeline and price.</span><span class="es">Un plan por escrito: herramientas, accesos, riesgos, plazos y precio.</span></p></div>
+      <div class="st"><h3><span class="en">Build with weekly demos</span><span class="es">Desarrollo con demos semanales</span></h3><p><span class="en">You test it on your real data while it is being built.</span><span class="es">Lo probás con tus datos reales mientras se construye.</span></p></div>
+      <div class="st"><h3><span class="en">Handover</span><span class="es">Entrega</span></h3><p><span class="en">Code, tests, docs and a session to train your team.</span><span class="es">Código, pruebas, documentación y una sesión para tu equipo.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band final" id="contact">
+  <div class="wrap">
+    <div>
+      <h2><span class="en">Have a process that eats your team's week?</span><span class="es">¿Hay un proceso que se come la semana de tu equipo?</span></h2>
+      <p><span class="en">Book 30 minutes. You leave the call knowing whether an agent can take it over, and what it would cost.</span><span class="es">Agendá 30 minutos. Salís de la llamada sabiendo si un agente puede encargarse y cuánto costaría.</span></p>
+      <div class="cta" style="margin-top:24px">
+        <a class="btn p book" href="#contact"><span class="en">Book a call</span><span class="es">Agendar llamada</span></a>
+        <a class="btn g" href="mailto:leansere59@gmail.com"><span class="en">Send an email</span><span class="es">Mandar un correo</span></a>
+      </div>
+    </div>
+    <div class="contact">
+      <b>Leandro Giménez</b>
+      <a href="mailto:leansere59@gmail.com">leansere59@gmail.com</a>
+      <a href="https://github.com/Lean2077">github.com/Lean2077</a>
+      <span>Buenos Aires · <span class="en">remote worldwide</span><span class="es">remoto a todo el mundo</span></span>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Leandro Giménez</span><span class="en">AI agents · MCP servers · automation</span><span class="es">Agentes de IA · servidores MCP · automatización</span></div></footer>
+
+<script>
+{
+  // Paste your Google Calendar appointment schedule link here (Calendar > Create > Appointment schedule > Share > copy link).
+  const BOOKING_URL = "";
+  const EMAIL = "leansere59@gmail.com";
+
+  const P = [
+    {
+      tag:["AI video studio · MCP","Estudio de video con IA · MCP"],
+      name:"Studio OS",
+      sub:["A local-first studio that turns a product, a listing or an idea into a finished vertical or horizontal video, and exposes its whole pipeline to AI agents through its own MCP server.","Un estudio local que convierte un producto, una ficha o una idea en un video terminado, vertical u horizontal, y abre todo su proceso a agentes de IA con su propio servidor MCP."],
+      pts:[
+        ["MCP server with 25 tools: import from a URL or PDF, write the script, render, schedule and publish","Servidor MCP con 25 herramientas: importar desde una URL o un PDF, escribir el guion, renderizar, programar y publicar"],
+        ["Every tool input validated with Zod; publishing goes through an approval queue","Cada entrada validada con Zod; para publicar pasa por una cola de aprobación"],
+        ["Render engine on Remotion and FFmpeg with a persistent job queue","Motor de render con Remotion y FFmpeg y una cola de trabajos persistente"]
+      ],
+      stack:["TypeScript","MCP SDK","Fastify","Next.js 15","Prisma","PostgreSQL","Redis · BullMQ","Remotion","FFmpeg","Claude · OpenAI · Gemini"],
+      sig:[["100 test files, about 320 test cases (Vitest)","100 archivos de prueba, unas 320 pruebas (Vitest)"],["CI on every pull request: typecheck and tests against a real PostgreSQL","CI en cada pull request: tipos y pruebas contra un PostgreSQL real"],["Signed licensing and signed over-the-air updates","Licencias firmadas y actualizaciones firmadas"]],
+      src:null
+    },
+    {
+      tag:["AI security copilot","Copiloto de seguridad con IA"],
+      name:"Sentinel AI",
+      sub:["A security copilot for self-hosted AI platforms. It cross-checks what you run against public vulnerability feeds, ranks the risk with a deterministic engine, and uses a local model only to explain the findings.","Un copiloto de seguridad para plataformas de IA autoalojadas. Cruza lo que tenés corriendo con bases públicas de vulnerabilidades, ordena el riesgo con un motor determinista y usa un modelo local solo para explicar los hallazgos."],
+      pts:[
+        ["Feeds: OSV, NVD, CISA KEV and EPSS, refreshed by an isolated worker","Fuentes: OSV, NVD, CISA KEV y EPSS, actualizadas por un worker aislado"],
+        ["13 container hardening rules with a 0 to 100 posture score","13 reglas de endurecimiento por contenedor con puntaje de 0 a 100"],
+        ["Per-container anomaly detection with a small NumPy autoencoder","Detección de anomalías por contenedor con un autoencoder en NumPy"]
+      ],
+      stack:["Python","FastAPI","PostgreSQL","Docker Compose","Caddy","Ollama","Open WebUI","NumPy"],
+      sig:[["42 tests across 10 suites (pytest)","42 pruebas en 10 suites (pytest)"],["Read-only API; the code decides, the model only explains","API de solo lectura; el código decide, el modelo solo explica"],["Written security acceptance criteria, open defects tracked in the open","Criterios de aceptación de seguridad por escrito, con los defectos a la vista"]],
+      src:null
+    },
+    {
+      tag:["OSINT platform · AI analyst","Plataforma OSINT · analista con IA"],
+      name:"MADAFA PRO",
+      sub:["An OSINT and security intelligence SaaS for pentesters. It runs recon and vulnerability scans, then an AI analyst built on Claude links the findings into attack chains and a prioritized fix plan.","Un SaaS de OSINT e inteligencia de seguridad para pentesters. Corre reconocimiento y escaneos de vulnerabilidades, y un analista con IA sobre Claude une los hallazgos en cadenas de ataque y un plan de arreglos priorizado."],
+      pts:[
+        ["nuclei and nmap integration, CVE lookup with CVSS scoring","Integración con nuclei y nmap, búsqueda de CVE con puntaje CVSS"],
+        ["Bilingual PDF reports ready to hand to a client","Reportes PDF bilingües listos para entregar a un cliente"],
+        ["SSRF protection and race-free scan quotas","Protección contra SSRF y cupos de escaneo sin condiciones de carrera"]
+      ],
+      stack:["Next.js","TypeScript","Python · FastAPI","Prisma","Claude API","Playwright","nginx"],
+      sig:[["18 test files, including Playwright end-to-end flows","18 archivos de prueba, incluidos flujos end-to-end con Playwright"],["Strict CSP and secure session cookies in production","CSP estricta y cookies de sesión seguras en producción"]],
+      src:null
+    },
+    {
+      tag:["Local LLM · desktop app","LLM local · app de escritorio"],
+      name:"Fábrica de oportunidades",
+      sub:["A Windows app that collects public signals from developer communities and turns them into a short list of business hypotheses. The analysis runs on a local model, so nothing leaves the machine.","Una app para Windows que junta señales públicas de comunidades técnicas y las convierte en una lista corta de hipótesis de negocio. El análisis corre en un modelo local, así que nada sale de la computadora."],
+      pts:[
+        ["Local Qwen 2.5 model through LM Studio, with a self-check and one automatic retry","Modelo local Qwen 2.5 con LM Studio, con autocontrol y un reintento automático"],
+        ["SQLite with checkpoints, sources and human scoring","SQLite con puntos de control, fuentes y puntaje humano"],
+        ["Single-file .exe, no Python needed to run it","Un solo .exe, no hace falta Python para usarlo"]
+      ],
+      stack:["Python","SQLite","LM Studio","Qwen 2.5","PyInstaller"],
+      sig:[["Five-hour unattended run: 20 cycles, 0 errors, per its run log","Corrida desatendida de cinco horas: 20 ciclos, 0 errores, según su registro"]],
+      src:null
+    },
+    {
+      tag:["Image forensics · open source","Forense de imágenes · código abierto"],
+      name:"forense",
+      sub:["A guided menu to check whether a photo was edited or AI-generated, on a normal PC with no graphics card. It keeps a chain of custody and explains what each result does and does not prove.","Un menú guiado para ver si una foto fue editada o generada por IA, en una PC común sin placa de video. Mantiene la cadena de custodia y explica qué prueba y qué no prueba cada resultado."],
+      pts:[
+        ["TruFor, CAT-Net and an AI-image detector running in WSL","TruFor, CAT-Net y un detector de imágenes de IA corriendo en WSL"],
+        ["ExifTool metadata and C2PA provenance checks","Metadatos con ExifTool y procedencia C2PA"],
+        ["SHA-256 hashes and a step-by-step case log","Hashes SHA-256 y un registro paso a paso de cada caso"]
+      ],
+      stack:["Python","Bash","WSL","TruFor","CAT-Net","ExifTool","C2PA"],
+      sig:[["MIT licensed, third-party models pinned to fixed versions","Licencia MIT, modelos de terceros fijados a versiones exactas"]],
+      src:"https://github.com/Lean2077/forense"
+    },
+    {
+      tag:["Automation infrastructure","Infraestructura de automatización"],
+      name:["Hardened n8n stack","Stack n8n endurecido"],
+      sub:["A self-hosted n8n setup for business automations, with signed webhooks and a hardened server, plus ready workflows for lead capture, CRM sync and alerts.","Una instalación propia de n8n para automatizaciones de negocio, con webhooks firmados y un servidor endurecido, más flujos listos para captura de leads, sincronización con el CRM y alertas."],
+      pts:[
+        ["HMAC-signed webhooks with a timestamp window","Webhooks firmados con HMAC y ventana de tiempo"],
+        ["Server hardening script that previews every change before applying it","Script de endurecimiento del servidor que muestra cada cambio antes de aplicarlo"],
+        ["Workflows: lead capture, Notion CRM sync, Discord alerts","Flujos: captura de leads, sincronización con Notion, alertas en Discord"]
+      ],
+      stack:["n8n","Docker Compose","PostgreSQL","Caddy","Bash","GitHub Actions"],
+      sig:[["Secret scanning with Gitleaks on every push and pull request","Escaneo de claves con Gitleaks en cada push y pull request"]],
+      src:null
+    }
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const bi = v => Array.isArray(v) ? `<span class="en">${esc(v[0])}</span><span class="es">${esc(v[1])}</span>` : esc(v);
+
+  document.getElementById("proj").innerHTML = P.map(p => `
+    <article class="pj">
+      <div>
+        <span class="tag">${bi(p.tag)}</span>
+        <h3>${bi(p.name)}</h3>
+        <p class="sub">${bi(p.sub)}</p>
+        <ul>${p.pts.map(x => `<li>${bi(x)}</li>`).join("")}</ul>
+      </div>
+      <div class="side">
+        <div><div class="lbl"><span class="en">Stack</span><span class="es">Tecnologías</span></div><div class="chips" style="margin-top:8px">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>
+        <div><div class="lbl"><span class="en">Engineering signals</span><span class="es">Señales de ingeniería</span></div><div class="sig" style="margin-top:8px">${p.sig.map(s => `<div>${bi(s)}</div>`).join("")}</div></div>
+        <p class="src">${p.src ? `<a href="${esc(p.src)}">${bi(["View the code on GitHub","Ver el código en GitHub"])}</a>` : bi(["Private code · live demo on the call","Código privado · demo en vivo en la llamada"])}</p>
+      </div>
+    </article>`).join("");
+
+  // Booking buttons
+  const mail = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Call about AI agents / MCP");
+  for (const a of document.querySelectorAll("a.book")) {
+    a.href = BOOKING_URL || mail;
+    if (BOOKING_URL) { a.target = "_blank"; a.rel = "noopener"; }
+  }
+
+  // Photo: shows foto.jpg if it sits next to this file, otherwise the initials
+  const img = document.getElementById("photo"), ph = document.getElementById("ph");
+  img.addEventListener("load", () => { ph.firstChild.textContent = ""; img.hidden = false; });
+
+  // Language: ?lang=es or #es, then saved choice, then browser language
+  const root = document.documentElement;
+  const bEn = document.getElementById("l-en"), bEs = document.getElementById("l-es");
+  const setLang = (l, save) => {
+    root.lang = l;
+    bEn.setAttribute("aria-pressed", l === "en");
+    bEs.setAttribute("aria-pressed", l === "es");
+    document.title = l === "es" ? "Leandro Giménez · IA y servidores MCP" : "Leandro Giménez · AI and MCP servers";
+    if (save) { try { localStorage.setItem("lg-lang", l); } catch (e) {} }
+  };
+  let start = "en";
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    const h = location.hash.slice(1);
+    const saved = localStorage.getItem("lg-lang");
+    if (q === "es" || q === "en") start = q;
+    else if (h === "es" || h === "en") start = h;
+    else if (saved) start = saved;
+    else if ((navigator.language || "").toLowerCase().startsWith("es")) start = "es";
+  } catch (e) {}
+  setLang(start, false);
+  bEn.addEventListener("click", () => setLang("en", true));
+  bEs.addEventListener("click", () => setLang("es", true));
+}
+</script>
+</body>
+</html>
